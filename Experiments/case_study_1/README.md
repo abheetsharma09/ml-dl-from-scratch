@@ -61,7 +61,7 @@ Using SimpleImputer with strategy Median to fill the missing values. And droppin
 
 
 ### Model Selection: Random Forest Regressor
-![Best ML algorithm for WGI Dataset](/assets/algo_compare.png)
+![Best ML algorithm for WGI Dataset](assets/algo_compare.png)
 
 *   Five algorithms were evaluated: Linear Regression, Ridge Regression, Gradient Boosting, Random Forest, and XGBoost.
 
@@ -73,7 +73,7 @@ Using SimpleImputer with strategy Median to fill the missing values. And droppin
 
 **Check Results** :- [results/model.md](results/model.md)
 
-### Which feature from the WGI Dataset impact the 'Life Expectancy' the most?
+## Which feature from the WGI Dataset impact the 'Life Expectancy' the most?
 ___
 
 ![abheetsharma09](assets/model1_results.png)
