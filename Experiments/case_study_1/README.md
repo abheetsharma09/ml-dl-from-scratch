@@ -67,7 +67,7 @@ Using SimpleImputer with strategy Median to fill the missing values. And droppin
 
 *   Each algorithm was evaluated across 20 random seeds from 1 to 20, and the mean and standard deviation of MSE and R² were recorded.
 
-*   Random Forest Regressor achieved the best overall performance, with a mean R² of 0.9137 and mean MSE of 5.7054 when including the time feature. Using `time` is contributing modest but in every seed consitently.
+*   Random Forest Regressor achieved the best overall performance, with a mean R² of 0.9099 and mean MSE of 5.9444 when including the time feature. Using `time` is contributing modest but in every seed consitently. For the futher experiments i am not using `time` feature.
 
 *   Based on these experiments, Random Forest Regressor was selected as the leading baseline algorithm for further experiments.
 
