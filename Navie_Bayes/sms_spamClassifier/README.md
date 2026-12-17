@@ -45,3 +45,9 @@ As this is a classification problem lets try Logistic Regression over here to co
 | :--- | :--- | :---: | :---: | :---: |
 | **CountVectorizer** | Logistic Regression | **97.76%** | 0.99 | 0.91 |
 | **TfidfVectorizer** | Logistic Regression | **96.77%** | 0.98 | 0.86 |
+
+### Build a Django based Monolithic Website to serve Model
+
+![Banner Psot](django_webAPP/assets/img1.png)
+
+It applies text preprocessing like Removing White Space and then Vectorize the given text using WoB and serve the output from the `.pkl` file. 
