@@ -1,0 +1,26 @@
+# SMS Spam Classifier using Naive Bayes Alogrithm
+
+Building a ML model to classify SMS b/w spam and not spam.
+
+## Dataset Used
+
+**Name and Source :-** [SMS Spam Collection Dataset(Kaggle)](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset).
+
+**Details :-** The dataset contains 5572 rows and mainly 2 important columns used for training and testing.There are 3other columns which are of no use are dropped.
+
+## Model Performance Summary Table
+
+Here i trained 6 models including 2types of Vectorization technique and 3 different Naive Bayes Model.
+
+| Vectorization| Naive Bayes| Accuracy | Spam (Class 1) Precision | Spam (Class 1) Recall | Spam (Class 1) F1-Score |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **CountVectorizer** | **MultinomialNB** | **98.39%** | **0.99** | **0.89** | **0.94** |
+| **CountVectorizer** | BernoulliNB | 97.49% | 1.00 | 0.81 | 0.90 |
+| **CountVectorizer** | GaussianNB | 90.04% | 0.58 | 0.92 | 0.71 |
+| **TfidfVectorizer** | BernoulliNB | 97.49% | 1.00 | 0.81 | 0.90 |
+| **TfidfVectorizer** | MultinomialNB | 96.23% | 1.00 | 0.72 | 0.84 |
+| **TfidfVectorizer** | GaussianNB | 89.69% | 0.57 | 0.90 | 0.70 |
+
+For this SMS classification task the combination of CountVectorizer	, MultinomialNB is perfectly so we will go with this.
+
+[Check the Notebook Code](./spamClassifier_NaiveBayse.ipynb)
