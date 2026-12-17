@@ -24,3 +24,14 @@ Here i trained 6 models including 2types of Vectorization technique and 3 differ
 For this SMS classification task the combination of CountVectorizer	, MultinomialNB is perfectly so we will go with this.
 
 [Check the Notebook Code](./spamClassifier_NaiveBayse.ipynb)
+
+## Tested Live examples on (.pkl file)
+
+```
+Message: 'Hey! Are we still meeting for lunch today at 1 PM?'
+Prediction: Ham
+--------------------------------------------------
+Message: 'URGENT! Your mobile number has been awarded a £2,000 prize. Call 09061701461 to claim your reward now!'
+Prediction: Spam
+--------------------------------------------------
+```
