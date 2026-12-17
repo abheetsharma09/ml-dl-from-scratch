@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Spam Classifier</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1.5rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #1e1b4b, #0f172a 70%);
+            color: #f8fafc;
+        }
+        main {
+            width: 100%;
+            max-width: 680px;
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 25px rgba(56, 189, 248, 0.12);
+        }
+        textarea {
+            width: 100%;
+            min-height: 240px;
+            padding: 1rem;
+            font: inherit;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: #f8fafc;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            resize: vertical;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+        .scan-btn {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.9rem 1rem;
+            font: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: linear-gradient(135deg, #38bdf8, #22d3ee);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .scan-btn:hover {
+            filter: brightness(1.08);
+        }
+        .result {
+            margin-top: 1.25rem;
+            padding: 1rem 1.15rem;
+            border-radius: 12px;
+            animation: popIn 0.25s ease-out;
+        }
+        .result.spam {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(248, 113, 113, 0.5);
+        }
+        .result.ham {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(74, 222, 128, 0.5);
+        }
+        .result-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+        .conf-label {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-bottom: 0.4rem;
+        }
+        .bar-track {
+            height: 10px;
+            background: #0f172a;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+        }
+        .conf-fill-spam { background: linear-gradient(90deg, #f87171, #ef4444); }
+        .conf-fill-ham { background: linear-gradient(90deg, #4ade80, #22c55e); }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(6px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <form method="post">
+            {% csrf_token %}
+            <textarea name="message" rows="9" placeholder="Paste or type an SMS message..." required>{{ message }}</textarea>
+            <button type="submit" class="scan-btn">Scan Message</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result {% if prediction == 'Spam' %}spam{% else %}ham{% endif %}">
+                <div class="result-title">
+                    {% if prediction == "Spam" %}
+                        THREAT BLOCKED: SPAM
+                    {% else %}
+                        SAFE MESSAGE: NOT SPAM (HAM)
+                    {% endif %}
+                </div>
+                <div class="conf-label">Model Confidence: {{ confidence }}%</div>
+                <div class="bar-track">
+                    <div class="bar-fill {% if prediction == 'Spam' %}conf-fill-spam{% else %}conf-fill-ham{% endif %}" style="width: {{ confidence }}%;"></div>
+                </div>
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>
