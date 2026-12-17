@@ -1,4 +1,4 @@
-# SMS Spam Classifier using Naive Bayes Alogrithm
+# SMS Spam Classifier
 
 Building a ML model to classify SMS b/w spam and not spam.
 
@@ -10,7 +10,7 @@ Building a ML model to classify SMS b/w spam and not spam.
 
 ## Model Performance Summary Table
 
-Here i trained 6 models including 2types of Vectorization technique and 3 different Naive Bayes Model.
+Here i trained 6 models on 2 different types of Vectorization technique and 3 different Naive Bayes Algorithm.
 
 | Vectorization| Naive Bayes| Accuracy | Spam (Class 1) Precision | Spam (Class 1) Recall | Spam (Class 1) F1-Score |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -35,3 +35,13 @@ Message: 'URGENT! Your mobile number has been awarded a £2,000 prize. Call 0906
 Prediction: Spam
 --------------------------------------------------
 ```
+
+## Let's try Logistic Regression
+
+### Logistic Regression Performance Summary
+As this is a classification problem lets try Logistic Regression over here to compare Naive Bayes with logistic regression. But as expected Naive Bayes is working slightly better but its a really small difference.
+
+| Vectorization Technique | Model | Accuracy | Class 0 (Ham) F1-Score | Class 1 (Spam) F1-Score |
+| :--- | :--- | :---: | :---: | :---: |
+| **CountVectorizer** | Logistic Regression | **97.76%** | 0.99 | 0.91 |
+| **TfidfVectorizer** | Logistic Regression | **96.77%** | 0.98 | 0.86 |
